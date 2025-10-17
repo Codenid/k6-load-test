@@ -1,0 +1,17 @@
+version: '3.8'
+services:
+  k6:
+    image: grafana/k6:latest
+    container_name: k6-load-tester
+    volumes:
+      - ./scripts:/scripts:ro
+      - ./data:/data:ro
+      - ./results:/results
+    environment:
+      TARGET_URL: "http://host.docker.internal:7000/publicar"
+      MODE: "arrival"      # vus | ramp | arrival | iterations
+      VUS: "50"
+      DURATION: "60s"
+      ITERATIONS: "1000"
+      ARRIVAL_RATE: "100"
+    command: ["run", "/scripts/test.js"]
